@@ -5,6 +5,18 @@ html['playground'] = `
 <div style="text-align: right; margin-top: 5px;">-  <a href="https://www.nl.go.kr/seoji/contents/S80100000000.do?schM=intgr_detail_view_isbn&isbn=9791197032998&cipId=229185645%2C"  target="_blank">흔적, 말, 재료의 모자이크 (16p)</a></div></div>
   <br>
   
+  <div class="subtle"><a href="https://www.hanmiu.cc/play/evt/snowman/" target="_blank"><strong>
+  눈사람의 겨울방학
+  </strong></a></div>
+  <a class="no-underline" href="https://www.hanmiu.cc/play/evt/snowman/" target="_blank">
+    <img class="full" src="./play/evt/snowman/snowman-winter.jpg" width="1920" height="900" alt="눈사람의 겨울방학 플레이하기">
+  </a>
+  <div class="subtle">2026학년도 겨울방학책에 담긴 어린이들의 그림이 땅속 친구들이 되었습니다. 눈사람과 함께 아홉 밤 동안 친구들의 소원을 들어주고 별 조각을 모아 보세요.<br><br>
+  모래놀이를 하듯 자유롭게 실험할 수도 있습니다. 모래를 쌓고 물을 부으면 어떻게 될까요? 물길을 다른 쪽으로 내면요?<br><br>
+  하룻밤이 지나면 그림일기가 한 장 남고, 일기마다 어른과 함께 이야기할 질문이 하나씩 있습니다. “물은 왜 아래로만 흐를까요?” 어린이의 생각을 들어 봐 주세요~</div>
+  <figure class="shorts"><a class="yt" data-id="t4omptDWLe0" href="https://www.youtube.com/shorts/t4omptDWLe0" target="_blank" rel="noopener" aria-label="눈사람의 겨울방학 영상 재생"><img src="https://i.ytimg.com/vi/t4omptDWLe0/oar2.jpg" width="1080" height="1920" alt="" loading="lazy"><span class="play"></span></a></figure>
+  <br><br>
+
   <div class="subtle"><a href="https://hanmiu.cc/play/toy/number-slime.html" target="_blank"><strong>
   숫자 슬라임
   </strong></div>
