@@ -1,4 +1,4 @@
-// ───────── 재료 30가지: 찾는 것 12, 만드는 것 18 ─────────
+// ───────── 재료 48가지: 찾는 것 14, 만드는 것 34 ─────────
 // d 밀도(255는 제자리), k: s고체 p가루 l액체 g기체 c구름(지나갈 수 있음) v식물 x생물
 const M_=[
  ['air','',10,'g','#000000'],
@@ -36,12 +36,33 @@ const M_=[
  ['boom','',5,'g','#fff4c0 #ffb347 #ff6f91 #7fd0ff #ffe066 #b79cff #8ff0b0 #ffffff'],
  ['worm','지렁이',0,'x','#ee8b98','흙 속을 꼬물꼬물. 지나간 흙은 기름져요'],
  ['fly','반딧불이',0,'x','#d8ff7a','깜빡깜빡 따라다녀요'],
+['lava','용암',80,'l','#ff7a1a #ff5a10 #ff9a2a #e8420c #ffb23a #ff6a14 #d83a0a #ffc24a','부글부글 뜨거운 돌물. 식으면 다시 돌이 돼요'],
+ ['obsid','흑요석',255,'s','#2b2436 #241e2e #332b40 #1d1826 #3a3148 #2b2436 #4a4060 #221c2c','용암이 물을 만나 굳은 까만 유리돌'],
+ ['salt','소금',57,'p','#f0e9e4 #e6dcd6 #f8f3ef #dccfc8 #efe6e0 #fffaf6 #e2d6cf #f4ede8','눈과 얼음을 사르르 녹여요'],
+ ['crystal','수정',255,'s','#b9a2f0 #a890e8 #c9b6f6 #9a80de #d6c8fa #b9a2f0 #8f74d6 #e4dafc','빛을 받으면 무지갯빛으로 반짝여요'],
+ ['rcloud','비구름',255,'c','#9aa6bc #8e9ab1 #a6b2c7 #8490a8 #9aa6bc #b2bdd0 #8a96ad #a0acc1','그린 자리에서 비가 내려요'],
+ ['rainbow','무지개',255,'c','#ff5d6c #ff9a3d #ffd84a #6fd07a #4fb8f0 #6a7af0 #a87af0 #ff8ed0','일곱 빛깔 띠. 천천히 사라져요'],
+ ['acorn','도토리',56,'p','#b5793a #a86c30 #c28746 #96602a #b5793a #cf9552 #7a4e2c #bd8140','땅에 놓고 물을 주면 나무로 자라요'],
+ ['leaf','잎',255,'v','#4ea63f #439a36 #5ab24a #388c2e #4ea63f #6cc25a #3f9433 #58ae48','나무 꼭대기에 돋아요. 타고 오를 수 있어요'],
+ ['moss','이끼',255,'v','#7c9a3a #6f8e32 #88a644 #638229 #7c9a3a #98b452 #6a8a30 #82a03e','물 가까운 돌 위에 보송보송 퍼져요'],
+ ['frost','서리',255,'v','#eaf8ff #dcf1fc #f6fcff #cfe9f8 #eaf8ff #ffffff #d6eefa #f0faff','수증기가 얼음에 닿아 피는 얼음꽃'],
+ ['lantern','등불',255,'s','#ffcf6a #ffc050 #ffdc86 #f0ac3c #ffcf6a #ffe8a8 #eaa030 #ffd67a','꺼지지 않는 불빛. 눈도 녹이지 않아요'],
+ ['bell','종',255,'s','#e3b23a #d8a52e #edbf4c #c99624 #f3cc62 #e3b23a #bf8c1e #f8d878','무엇이든 톡 떨어지면 딩동! 높이 있을수록 높은 소리'],
+ ['weed','물풀',255,'v','#2f9a7a #288c6e #38a886 #217e62 #2f9a7a #48b896 #2a9072 #34a07e','물속에서 하늘하늘 자라요'],
+ ['jelly','젤리',255,'s','#ff8fb8 #ff7fae #ff9fc4 #f070a0 #ff8fb8 #ffb4d2 #ea6898 #ff97be','말랑말랑! 올라서면 통통 튀어요'],
+ ['grass','풀',255,'v','#58b84a #4cac40 #64c456 #40a036 #58b84a #78d066 #48a83c #60c050','흙 위에 파릇파릇 번져요'],
+ ['butter','나비',0,'x','#ffb347','꽃과 잎을 찾아 팔랑팔랑'],
+ ['minnow','송사리',0,'x','#9fd8ff','물풀 사이를 요리조리 헤엄쳐요'],
+ ['snail','달팽이',0,'x','#d9a066','이끼 위를 느릿느릿 기어가요'],
 ];
 const MAT={},MNAME=[],DENS=[],COLS=[],KND=[],DESC=[];M_.forEach((m,i)=>{MAT[m[0]]=i;MNAME[i]=m[1];DENS[i]=m[2];KND[i]=m[3];const c=m[4].match(/#(?:[0-9a-f] ?){6}/g).map(q=>q.replace(/ /g,''));COLS[i]=Array.from({length:8},(_,k)=>c[k%c.length]);DESC[i]=m[5]||'';});
-const NCELL=33; // 여기까지가 GPU 칸에 들어가는 재료
-const CAN=[1,2,3,4,5,6,8,7,13,17,18,19, 20,21,22,11,23,9,14,24,25,26,27,10,28,29,30,33,34,31];
+const NCELL=50; // 여기까지가 GPU 칸에 들어가는 재료 (33·34는 벌레라 칸에 들어가지 않는다)
+const inGrid=m=>m>0&&m<NCELL&&KND[m]!=='x';
+const CAN=[1,2,3,4,5,6,8,7,13,17,18,19,37,41, 20,21,22,11,23,9,14,24,25,26,27,10,28,29,30,33,34,31, 35,36,38,39,40,42,43,44,45,46,47,48,49,50,51,52];
 // 두 가지를 섞으면. hid: 숨은 조합
 const REC=[['dirt','water','clay'],['sand','water','wet'],['snow','water','slush'],['water','fire','steam'],['sand','fire','glass'],['wood','fire','ember'],['seed','water','vine'],['clay','fire','pot'],['steam','snow','scloud'],
- ['scloud','steam','tcloud',1],['glass','copper','bulb',1],['ember','water','char',1],['char','star','spark',1],['spore','wood','mold',1],['mold','water','shroom',1],['dirt','vine','worm',1],['shroom','star','fly',1],['star','snow','fairy',1]].map(r=>({a:MAT[r[0]],b:MAT[r[1]],o:MAT[r[2]],hid:!!r[3]}));
-const ALSO=[['ice','fire','water'],['snow','fire','water'],['slush','fire','water'],['ice','water','water']].map(r=>({a:MAT[r[0]],b:MAT[r[1]],o:MAT[r[2]]})); // 이미 아는 결과
+ ['scloud','steam','tcloud',1],['glass','copper','bulb',1],['ember','water','char',1],['char','star','spark',1],['spore','wood','mold',1],['mold','water','shroom',1],['dirt','vine','worm',1],['shroom','star','fly',1],['star','snow','fairy',1],
+ ['stone','fire','lava'],['lava','water','obsid'],['salt','water','crystal'],['scloud','fire','rcloud'],['acorn','water','leaf'],['stone','water','moss'],['copper','fire','bell'],['seed','dirt','grass'],
+ ['rcloud','star','rainbow',1],['ice','steam','frost',1],['glass','ember','lantern',1],['spore','water','weed',1],['clay','slush','jelly',1],['leaf','rainbow','butter',1],['water','weed','minnow',1],['moss','leaf','snail',1]].map(r=>({a:MAT[r[0]],b:MAT[r[1]],o:MAT[r[2]],hid:!!r[3]}));
+const ALSO=[['ice','fire','water'],['snow','fire','water'],['slush','fire','water'],['ice','water','water'],['salt','snow','slush'],['salt','ice','water'],['salt','slush','water'],['lava','snow','steam'],['lava','ice','steam'],['lava','sand','glass'],['lava','wood','ember'],['lava','clay','pot'],['frost','fire','water'],['rcloud','steam','tcloud'],['rcloud','snow','scloud'],['rcloud','ice','scloud'],['jelly','fire','slush'],['frost','star','fairy'],['lava','copper','bell']].map(r=>({a:MAT[r[0]],b:MAT[r[1]],o:MAT[r[2]]})); // 이미 아는 결과
 const findRec=(x,y)=>REC.concat(ALSO).find(r=>(r.a===x&&r.b===y)||(r.a===y&&r.b===x));
