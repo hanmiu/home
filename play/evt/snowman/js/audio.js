@@ -149,8 +149,10 @@ const Snd=(()=>{
     boom(){if(ok('bm',60)){const t=ac.currentTime;tone(t,110,'sine',.002,.38,.4,sg,.4,.35);hiss(t,900,.5,.22,.002,.4,sg,'lowpass',120);for(let k=0;k<3;k++)tone(t+.05+k*.05,900+Math.random()*1500,'sine',.002,.035,.3,sg,.8,.8);}},
     chime(x){const n=PEN[((x/13|0)%16+16)%16];if(ok('ch'+n,120)&&ok('ch',22))tone(ac.currentTime,f(n+12),'sine',.001,.09,1.1,sg,.9),tone(ac.currentTime,f(n+12)*2.98,'sine',.001,.02,.3,sg,.8);},
     splash(v=1){if(ok('sp',130)){hiss(ac.currentTime,1300,.7,.1*v,.006,.22,sg,'bandpass',500);tone(ac.currentTime+.05,420,'sine',.004,.04,.1,sg,.4,1.7);}},
-    // 눈이 몸에 붙는 소리: 음 없이 포슬포슬. 평소 몸보다 더 커질 때(slow)는 오래 이어지므로 드문드문 낸다
-    snow(slow){if(!ok('sn',(slow?520:210)+Math.random()*90))return;const t=ac.currentTime,R=Math.random;hiss(t,1100+R()*600,.7,.04,.01,.05,sg,'lowpass');hiss(t+.05,1600+R()*500,.8,.022,.008,.06,sg,'lowpass');},
+    // 눈이 몸에 붙는 소리: 음 없이 포슬포슬. 왕눈사람이 되면 그치고, 평소 몸집에서 왕눈사람이 되어 가는 동안(slow)은 길어서 드문드문 낸다
+    snow(slow){if(!ok('sn',(slow?480:210)+Math.random()*(slow?160:90)))return;const t=ac.currentTime,R=Math.random;hiss(t,1100+R()*600,.7,.04,.01,.05,sg,'lowpass');hiss(t+.05,1600+R()*500,.8,.022,.008,.06,sg,'lowpass');},
+    // 왕눈사람이 되는 순간: 눈이 푹 뭉치고, 낮은 두 음이 묵직하게 받쳐 준다
+    grow(){if(!ok('gw',1500))return;const t=ac.currentTime;hiss(t,700,.7,.13,.03,.24,sg,'lowpass',260);tone(t+.04,120,'sine',.006,.2,.28,sg,.15,.7);[55,62].forEach((n,i)=>tone(t+.16+i*.13,f(n),'triangle',.01,.08,.5,sg,.5));},
     drip(){if(ok('dr',260))tone(ac.currentTime,900,'sine',.003,.045,.09,sg,.7,1.8);},
     talk(s=0){if(ok('tk',62)){const b=[330,520,240,200,390,430,170,610,560][s%9]||330;tone(ac.currentTime,b*(1+Math.random()*.35),s%2?'triangle':'sine',.006,.06,.07,sg,.15,1.15);}},
     ui(){if(ok('ui',40))tone(ac.currentTime,760,'triangle',.002,.05,.06,sg,.1,1.3);},
